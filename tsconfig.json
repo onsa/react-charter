@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationDir": "dist",
+    "emitDeclarationOnly": true,
+    "jsx": "react-jsx",
+    "outDir": "dist"
+  },
+  "include": ["src/lib/**/index.ts", "src/lib/**/*.d.ts", "src/lib/**/*.tsx"],
+  "exclude": ["node_modules", "dist", "demo"]
+}

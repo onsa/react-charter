@@ -1,0 +1,62 @@
+{
+  "name": "react-charter",
+  "version": "0.0.1",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    "./Counter": {
+      "types": "./dist/components/Counter/Counter.d.ts",
+      "import": "./dist/components/Counter/Counter.js"
+    },
+    "./Ranking": {
+      "types": "./dist/components/Ranking/Ranking.d.ts",
+      "import": "./dist/components/Ranking/Ranking.js"
+    },
+    "./Pie": {
+      "types": "./dist/components/Pie/Pie.d.ts",
+      "import": "./dist/components/Pie/Pie.js"
+    },
+    "./TimeLine": {
+      "types": "./dist/components/TimeLine/TimeLine.d.ts",
+      "import": "./dist/components/TimeLine/TimeLine.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "scripts": {
+    "demo": "node ./serve.ts",
+    "build": "tsc && node ./build.ts",
+    "lint": "eslint . --report-unused-disable-directives && stylelint '**/*.scss'"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@stylistic/eslint-plugin": "^5.6.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.36.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.22",
+    "globals": "^16.5.0",
+    "sass-embedded": "^1.97.1",
+    "stylelint": "^16.26.1",
+    "stylelint-config-recess-order": "^7.4.0",
+    "stylelint-config-standard-scss": "^16.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.45.0",
+    "vite": "npm:rolldown-vite@7.2.5",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-lib-inject-css": "^2.2.2"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.2.5"
+  }
+}

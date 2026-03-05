@@ -1,0 +1,84 @@
+.ranking {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  -ms-overflow-style: none;
+  text-align: center;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  #insufficient-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+
+  .report-table {
+    width: 100%;
+
+    .description {
+      font-size: 1.6rem;
+      text-anchor: middle;
+      fill: var(--charter-ranking-colour, black);
+    }
+
+    .ruler {
+      fill: var(--charter-faded, grey);
+      transform: translate(1rem, 2rem);
+
+      text {
+        text-anchor: middle;
+      }
+    }
+
+    .bar {
+      &:hover {
+        cursor: pointer;
+      }
+
+      rect {
+        &.bar-background {
+          fill: transparent;
+
+          &.hovered {
+            opacity: var(--charter-fade-rate, 0.3);
+            fill: var(--charter-faded, grey);
+          }
+        }
+
+        &.bar-fill {
+          fill: var(--charter-ranking-colour, black);
+
+          &.faded {
+            fill: var(--charter-faded, grey);
+            stroke: var(--charter-faded, grey);
+          }
+        }
+      }
+
+      text {
+        font-size: 1.1rem;
+        fill: var(--charter-background-colour, white);
+      }
+    }
+  }
+
+  .tooltip-wrapper {
+    position: absolute;
+    color: var(--charter-ranking-colour, black);
+    transform: translateX(-50%);
+  }
+
+  &.colourful {
+    @for $i from 0 through 15 {
+      #bar-fill-#{$i} {
+        fill: var(--palette-#{$i}, black);
+      }
+    }
+  }
+}

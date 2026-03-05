@@ -1,0 +1,58 @@
+.chart-container {
+  position: relative;
+  display: block;
+  height: 100%;
+
+  #insufficient-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+
+  svg {
+    .description {
+      font-size: 1.6rem;
+      text-anchor: middle;
+      fill: var(--charter-timeline-colour, black);
+    }
+
+    .legend,
+    .label {
+      font-weight: 600;
+      dominant-baseline: central;
+      cursor: default;
+      text-anchor: middle;
+      fill: var(--charter-timeline-colour, black);
+    }
+
+    .label {
+      &.sunday {
+        fill: var(--charter-timeline-sunday-colour, red);
+      }
+    }
+
+    .bar-background {
+      fill: transparent;
+
+      &.hovered {
+        opacity: var(--charter-fade-rate, 0.3);
+        fill: var(--charter-faded, grey);
+      }
+    }
+
+    .bar-fill {
+      fill: var(--charter-timeline-colour, black);
+      stroke: var(--charter-timeline-colour, black);
+    }
+  }
+
+  .tooltip-wrapper {
+    position: absolute;
+    z-index: 3;
+    width: max-content;
+    height: max-content;
+    color: var(--charter-timeline-colour, black);
+  }
+}

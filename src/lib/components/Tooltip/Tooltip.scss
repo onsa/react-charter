@@ -1,0 +1,10 @@
+.tooltip {
+  z-index: 1;
+  padding: var(--charter-modal-padding, 4px 8px);
+  font-size: var(--charter-modal-font-size, 2rem);
+  white-space: nowrap;
+  pointer-events: auto;
+  background-color: rgb(from var(--charter-background-colour, white) r g b / 0.8);
+  border: 1px solid var(--charter-faded, grey);
+  box-shadow: var(--charter-shadow);
+}

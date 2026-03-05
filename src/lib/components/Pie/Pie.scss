@@ -1,0 +1,107 @@
+@use "sass:math";
+@use "sass:map";
+
+@mixin pie {
+  stroke: white;
+
+  &.highlighted {
+    opacity: 1;
+  }
+}
+
+.pie-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: calc(100% + 2rem);
+
+  #insufficient-data {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+
+  .description {
+    font-size: 1.6rem;
+    text-anchor: middle;
+    fill: var(--charter-pie-colour, black);
+  }
+
+  .pie {
+    position: relative;
+    overflow: visible;
+
+    svg {
+      overflow: hidden;
+
+      .pie-arcs {
+        &.faded {
+          path {
+            opacity: var(--charter-fade-rate, 0.3);
+          }
+        }
+
+        circle {
+          @include pie;
+        }
+
+        text {
+          font-size: 1.3rem;
+          dominant-baseline: central;
+          pointer-events: none;
+          text-anchor: middle;
+          fill: white;
+        }
+
+        .pie-arc {
+          cursor: pointer;
+          fill: var(--charter-pie-colour, black);
+
+          path {
+            @include pie;
+          }
+        }
+      }
+    }
+
+    .tooltip-wrapper {
+      position: absolute;
+      bottom: 40%;
+      left: 50%;
+      color: var(--charter-pie-colour, black);
+    }
+  }
+
+  @for $i from 0 through 10 {
+    .slice-#{$i} {
+      opacity: 1 - math.div($i, 20);
+    }
+  }
+
+  &.colourful {
+    $palette: (
+      0: #C41A1A,
+      1: #0B510B,
+      2: #FFE119,
+      3: #4363D8,
+      4: #F58231,
+      5: #911EB4,
+      6: #5D2906,
+      7: #000075,
+      8: #E6BEFF,
+      9: #FFD8B1
+    );
+
+    .pie {
+      svg {
+        @for $i from 0 through 10 {
+          .slice-#{$i} {
+            fill: map.get($palette, $i);
+          }
+        }
+      }
+    }
+  }
+}
